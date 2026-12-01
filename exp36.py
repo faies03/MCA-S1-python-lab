@@ -10,3 +10,19 @@ with open("test.txt", "r") as file:
     phone_numbers = pattern.findall(file.read())
 
 print(phone_numbers)
+
+#pattern find
+
+with open("test.txt","r") as file:
+    print(re.findall("python",file.read()))
+
+#Remove all comment lines from a file.
+
+import re
+
+with open("test.txt", "r") as file:
+    text = file.read()
+
+text = re.sub(r"#.*", "", text)
+
+print(text)
