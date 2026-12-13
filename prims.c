@@ -2,7 +2,7 @@
 
 int main(){
     int n,cost[10][10],visited[10]={0};
-    int total=0;
+    int total=0,start;
     printf("enter your no of vertices : ");
     scanf("%d",&n);
     printf("enter your adjaceny matrix :\n");
@@ -11,7 +11,9 @@ int main(){
             scanf("%d",&cost[i][j]);
         }
     }
-    visited[0]=1;
+    printf("enter your starting vertex");
+    scanf("%d",&start);
+    visited[start]=1;
     int min,u,v;
     for(int k=0;k<n-1;k++){
         min=999;
