@@ -1,34 +1,36 @@
 #include<stdio.h>
+
 int main(){
-    int min=999;
-    int u,v;
-    int n,cost[10][10];
-    printf("enter the number of vertex : ");
+    int n,cost[10][10],visited[10]={0};
+    int total=0;
+    printf("enter your no of vertices : ");
     scanf("%d",&n);
-    for(int i=1;i<=n;i++){
-        for(int j=1;j<=n;j++){
+    printf("enter your adjaceny matrix :\n");
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
             scanf("%d",&cost[i][j]);
-            if (cost[i][j]!=0 && cost[i][j]<min){
-                min=cost[i][j];
-                u=i;
-                v=j;
-            }
         }
     }
-    printf("enter the minimum cost edge : %d - %d :%d\n",u,v,cost[u][v]);
-    int deg[10];
-    for(int i=1;i<=n;i++){
-        int degree=0;
-        for(int j=1;j<=n;j++){
-            printf("%d ",cost[i][j]);
-            if(cost[i][j]!=0){
-                degree++;
+    visited[0]=1;
+    int min,u,v;
+    for(int k=0;k<n-1;k++){
+        min=999;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++){
+                if(visited[i]==1 && visited[j]==0 && cost[i][j]!=0 && cost[i][j]<min){
+                    min=cost[i][j];
+                    u=i;
+                    v=j;
+                }
             }
         }
-        printf("\n");
-        deg[i]=degree;
+        if(min==999){
+            printf("the graph is disconnected : ");
+            return 0;
+        }
+        printf("\n%d - %d : %d\n",u,v,min);
+        total+=min; 
+        visited[v]=1;
     }
-    for(int i=1;i<=n;i++){
-        printf("degree of %d is %d\n",i,deg[i]);
-    }
+    printf("total minimum cost = %d\n",total);
 }
